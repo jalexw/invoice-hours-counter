@@ -43,6 +43,17 @@ describe("cli error handling", () => {
     }
   });
 
+  test("reports an unwritable --csv path as a CLI error", async () => {
+    const promise = cli(
+      buildCountHoursArgv(FIXTURE, [
+        "--csv",
+        "/definitely/does/not/exist/summary.csv",
+      ]),
+    );
+    await expect(promise).rejects.toBeInstanceOf(InvoiceHoursCounterCliError);
+    await expect(promise).rejects.toThrow(/Failed to write CSV summary/);
+  });
+
   test("does not exit the process on a usage error (missing input argument)", async () => {
     const promise = cli([process.argv[0] ?? "bun", "cli", "count-hours"]);
     await expect(promise).rejects.toBeInstanceOf(CommanderError);

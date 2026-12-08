@@ -67,8 +67,10 @@ export default function HoursSummarySection({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {summary.events.map((event) => (
-            <TableRow key={event.id}>
+          {summary.events.map((event, index) => (
+            // UIDs are not unique per row: a moved instance of a recurring
+            // event (RECURRENCE-ID) shares its UID with the series.
+            <TableRow key={`${index}-${event.id}`}>
               <TableCell>{event.startTime.toDateString()}</TableCell>
               <TableCell>{event.description}</TableCell>
               <TableCell>{event.durationHours.toFixed(2)}</TableCell>
@@ -94,6 +96,8 @@ export default function HoursSummarySection({
           a.href = url;
           a.download = "invoice_hours.csv";
           a.click();
+          // Release the blob once the download has been handed off.
+          setTimeout(() => URL.revokeObjectURL(url), 0);
         }}
         className="flex flex-row flex-nowrap gap-2"
       >

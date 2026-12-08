@@ -15,6 +15,10 @@ export class InvoiceHoursCounterCliError extends Error {
   public override readonly name = "InvoiceHoursCounterCliError";
 }
 
+function isErrnoException(e: unknown): e is NodeJS.ErrnoException {
+  return e instanceof Error && "code" in e;
+}
+
 interface CountHoursOptions {
   debug?: boolean;
   project?: string;
@@ -138,7 +142,21 @@ async function countHoursAction(
   if (typeof csv_output_path === "string") {
     const csv: string = generateCsvFromSummary(summary_output);
     console.log("Successfully generated CSV from summarized calendar hours!");
-    writeFileSync(csv_output_path, csv, { encoding: "utf-8" });
+    try {
+      // 'wx' fails if the file already exists, so a file created after the
+      // fail-fast check above is still never overwritten.
+      writeFileSync(csv_output_path, csv, { encoding: "utf-8", flag: "wx" });
+    } catch (e: unknown) {
+      if (isErrnoException(e) && e.code === "EEXIST") {
+        throw new InvoiceHoursCounterCliError(
+          `Error writing CSV summary to file! A file already exists at path: '${csv_output_path}'`,
+        );
+      }
+      const reason: string = e instanceof Error ? e.message : String(e);
+      throw new InvoiceHoursCounterCliError(
+        `Failed to write CSV summary to '${csv_output_path}': ${reason}`,
+      );
+    }
     console.log(`Successfully wrote CSV to filepath: '${csv_output_path}'`);
   }
 }

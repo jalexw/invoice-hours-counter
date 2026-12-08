@@ -5,15 +5,18 @@
   "repository": "https://github.com/jalexw/invoice-hours-counter.git",
   "license": "MIT",
   "scripts": {
-    "cli": "bun run src/cli/index.ts",
+    "cli": "bun run src/cli/bin.ts",
     "test": "bun test",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "build:cjs": "bun build ./src/cli/index.ts --outfile ./dist-cjs/cli.cjs --format cjs --target node",
     "build:esm": "bun build ./src/cli/index.ts --outfile ./dist-esm/cli.mjs --format esm --target node",
+    "build:bin": "bun build ./src/cli/bin.ts --outfile ./dist-cjs/bin.cjs --format cjs --target node",
     "build:types": "tsc --project tsconfig.json",
-    "build": "bun run build:types && bun run build:cjs && bun run build:esm",
+    "build": "bun run build:types && bun run build:cjs && bun run build:esm && bun run build:bin",
     "web:dev": "next dev --port 3461",
     "web:build": "next build",
+    "web:start": "next start --port 3461",
     "dev": "bun run web:dev"
   },
   "dependencies": {
@@ -37,7 +40,8 @@
     "autoprefixer": "10.4.17",
     "csv-parser": "3.2.0",
     "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "@playwright/test": "1.65.2"
   },
   "overrides": {
     "zod": "4.6.7"
@@ -46,6 +50,9 @@
   "module": "dist-esm/cli.mjs",
   "main": "dist-cjs/cli.cjs",
   "types": "dist-types/index.d.ts",
+  "bin": {
+    "invoice-hours-counter": "dist-cjs/bin.cjs"
+  },
   "publishConfig": {
     "access": "public"
   }
