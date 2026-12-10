@@ -5,7 +5,7 @@
     "": {
       "name": "@jalexw/invoice-hours-counter",
       "dependencies": {
-        "@jalexw/calendar-ics-parser": "0.0.10",
+        "@jalexw/calendar-ics-parser": "0.0.12",
         "@schemavaults/ui": "0.126.4",
         "commander": "14.0.1",
         "lucide-react": "0.575.0",
@@ -28,9 +28,6 @@
         "typescript": "5.9.3",
       },
     },
-  },
-  "overrides": {
-    "zod": "4.6.7",
   },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
@@ -107,7 +104,7 @@
 
     "@isaacs/cliui": ["@isaacs/cliui@8.0.2", "", { "dependencies": { "string-width": "^5.1.2", "string-width-cjs": "npm:string-width@^4.2.0", "strip-ansi": "^7.0.1", "strip-ansi-cjs": "npm:strip-ansi@^6.0.1", "wrap-ansi": "^8.1.0", "wrap-ansi-cjs": "npm:wrap-ansi@^7.0.0" } }, "sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA=="],
 
-    "@jalexw/calendar-ics-parser": ["@jalexw/calendar-ics-parser@0.0.10", "", { "dependencies": { "commander": "14.0.1", "zod": "4.1.12" }, "bin": { "@jalexw/calendar-ics-parser": "run-built-cli.cjs" } }, "sha512-TpEJrhM/sY0nKsNEq7ILdysFCUvJdoS0WiWLwv2QdqvwWBACHdj19rIPDihjn70KPc3prWfHrlzySC2yQw3Q9g=="],
+    "@jalexw/calendar-ics-parser": ["@jalexw/calendar-ics-parser@0.0.12", "", { "dependencies": { "commander": "14.0.3", "zod": "4.6.7" }, "bin": { "calendar-ics-parser": "run-built-cli.cjs" } }, "sha512-HYOXnXKeIE5CNGO/JP5MrxhKFrzHpeApXvxDaUEIvej4JfPxkO83vjzo0HLr1N/WAY7+rEdPV3g4rN3KFEg3cg=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -560,6 +557,8 @@
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "zustand": ["zustand@5.0.8", "", { "peerDependencies": { "@types/react": ">=18.0.0", "immer": ">=9.0.6", "react": ">=18.0.0", "use-sync-external-store": ">=1.2.0" }, "optionalPeers": ["@types/react", "immer", "react", "use-sync-external-store"] }, "sha512-gyPKpIaxY9XcO2vSMrLbiER7QMAMGOQZVRdJ6Zi782jkbzZygq5GI9nG8g+sMgitRtndwaBSl7uiqC49o1SSiw=="],
+
+    "@jalexw/calendar-ics-parser/commander": ["commander@14.0.3", "", {}, "sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw=="],
 
     "@radix-ui/react-avatar/@radix-ui/primitive": ["@radix-ui/primitive@1.1.7", "", {}, "sha512-rqWnm76nYT8HoNNqEjpgJ7Pw/DrBj5iBTrmEPo6HTX5+VJyBNOqTdv4g89G63HuR5g0AaENoAcH7Is5fF2kZ8Q=="],
 

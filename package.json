@@ -20,7 +20,7 @@
     "dev": "bun run web:dev"
   },
   "dependencies": {
-    "@jalexw/calendar-ics-parser": "0.0.10",
+    "@jalexw/calendar-ics-parser": "0.0.12",
     "@schemavaults/ui": "0.126.4",
     "commander": "14.0.1",
     "lucide-react": "0.575.0",
@@ -42,9 +42,6 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@playwright/test": "1.65.2"
-  },
-  "overrides": {
-    "zod": "4.6.7"
   },
   "type": "module",
   "module": "dist-esm/cli.mjs",
