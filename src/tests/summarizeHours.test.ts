@@ -116,6 +116,22 @@ describe("summarizeHours", () => {
     expect(result.sum).toBe(1);
   });
 
+  test("warns that recurring events are only counted once", () => {
+    const logs: string[] = [];
+    const data: ParsedIcsData = makeData([
+      makeEvent({ uid: "weekly", rrule: "FREQ=WEEKLY;COUNT=4" }),
+      makeEvent({ uid: "single" }),
+    ]);
+    const result = summarizeHours({
+      data,
+      log: (...vals) => logs.push(vals.map(String).join(" ")),
+    });
+    expect(result.sum).toBe(2);
+    expect(logs.filter((line) => line.includes("is recurring"))).toEqual([
+      "⚠️ Event 'weekly' (Proj - Something) is recurring; only its first occurrence is counted!",
+    ]);
+  });
+
   test("returns an empty summary for a calendar with no events", () => {
     const result = summarizeHours({ data: makeData([]), log: silent });
     expect(result.events).toHaveLength(0);

@@ -48,7 +48,11 @@ bun run web:build
 ```bash
 bun test              # unit + CLI integration tests (fixtures live in test-fixtures/)
 bun run typecheck     # TypeScript type checking
-bun run build         # build the library (types, CJS, ESM)
+bun run build         # build the library (types, CJS, ESM) and CLI executable
+
+# Browser tests of the web app (Playwright), run against a production build
+bunx playwright install chromium   # first time only
+bun run web:build && bun run test:e2e
 ```
 
 The same checks run in GitHub Actions (`.github/workflows/ci.yml`) on every pull request and push to `main`.

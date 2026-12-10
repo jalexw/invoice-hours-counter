@@ -27,3 +27,7 @@ test-outputs/
 tmp/
 
 next-env.d.ts
+
+# Playwright
+test-results/
+playwright-report/

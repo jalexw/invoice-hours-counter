@@ -5,44 +5,51 @@
   "repository": "https://github.com/jalexw/invoice-hours-counter.git",
   "license": "MIT",
   "scripts": {
-    "cli": "bun run src/cli/index.ts",
+    "cli": "bun run src/cli/bin.ts",
     "test": "bun test",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "build:cjs": "bun build ./src/cli/index.ts --outfile ./dist-cjs/cli.cjs --format cjs --target node",
     "build:esm": "bun build ./src/cli/index.ts --outfile ./dist-esm/cli.mjs --format esm --target node",
+    "build:bin": "bun build ./src/cli/bin.ts --outfile ./dist-cjs/bin.cjs --format cjs --target node",
     "build:types": "tsc --project tsconfig.json",
-    "build": "bun run build:types && bun run build:cjs && bun run build:esm",
+    "build": "bun run build:types && bun run build:cjs && bun run build:esm && bun run build:bin",
     "web:dev": "next dev --port 3461",
     "web:build": "next build",
+    "web:start": "next start --port 3461",
     "dev": "bun run web:dev"
   },
   "dependencies": {
-    "@jalexw/calendar-ics-parser": "0.0.10",
-    "@schemavaults/ui": "0.99.1",
+    "@jalexw/calendar-ics-parser": "0.0.12",
+    "@schemavaults/ui": "0.126.4",
     "commander": "14.0.1",
     "lucide-react": "0.575.0",
     "next": "16.3.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "zustand": "5.0.8"
   },
-  "packageManager": "bun@1.3.6",
+  "packageManager": "bun@1.4.5",
   "devDependencies": {
     "typescript": "5.9.3",
-    "bun-types": "1.3.6",
+    "bun-types": "1.4.5",
     "tsc-alias": "1.8.16",
     "tailwindcss": "3.4.17",
-    "@schemavaults/theme": "0.26.1",
+    "@schemavaults/theme": "0.30.0",
     "postcss": "8.5.6",
     "autoprefixer": "10.4.17",
     "csv-parser": "3.2.0",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3"
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@playwright/test": "1.65.2"
   },
   "type": "module",
   "module": "dist-esm/cli.mjs",
   "main": "dist-cjs/cli.cjs",
   "types": "dist-types/index.d.ts",
+  "bin": {
+    "invoice-hours-counter": "dist-cjs/bin.cjs"
+  },
   "publishConfig": {
     "access": "public"
   }

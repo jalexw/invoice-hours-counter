@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
-# Cancel superseded runs for the same branch / PR.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded PR runs, but let every push to main finish so each
+  # merged commit gets a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -20,6 +22,7 @@ jobs:
   test:
     name: Test (TZ=${{ matrix.tz }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -28,7 +31,7 @@ jobs:
         tz: [UTC, America/Halifax]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -47,9 +50,10 @@ jobs:
   typecheck-and-build:
     name: Typecheck & build library
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -62,25 +66,30 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Build library (types, CJS, ESM)
+      - name: Build library (types, CJS, ESM, bin)
         run: bun run build
 
-      - name: Smoke test built CJS bundle under Node
+      - name: Smoke test built CLI under Node
         run: |
-          node dist-cjs/cli.cjs count-hours test-fixtures/Events_On_MWF_At_Noon/Events_On_MWF_At_Noon.ics --project ExampleProj1 \
+          node dist-cjs/bin.cjs count-hours test-fixtures/Events_On_MWF_At_Noon/Events_On_MWF_At_Noon.ics --project ExampleProj1 \
             | tee /dev/stderr | grep -q "Total Hours: 3.00"
 
-      - name: Smoke test built ESM bundle under Node
+      - name: Library bundles export the CLI without running it on import
         run: |
-          node dist-esm/cli.mjs count-hours test-fixtures/Events_On_MWF_At_Noon/Events_On_MWF_At_Noon.ics --project ExampleProj1 \
-            | tee /dev/stderr | grep -q "Total Hours: 3.00"
+          # If importing ran the CLI, it would parse this argv, print an error
+          # and set a non-zero exit code.
+          out="$(node -e 'const m = require("./dist-cjs/cli.cjs"); if (typeof m.default !== "function") throw new Error("missing default export");' -- --not-a-real-flag 2>&1)"
+          test -z "$out" || { echo "::error::CJS bundle printed on import: $out"; exit 1; }
+          out="$(node --input-type=module -e 'const m = await import("./dist-esm/cli.mjs"); if (typeof m.default !== "function") throw new Error("missing default export");' -- --not-a-real-flag 2>&1)"
+          test -z "$out" || { echo "::error::ESM bundle printed on import: $out"; exit 1; }
 
-  web-build:
-    name: Build web app
+  web:
+    name: Build & test web app
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -92,3 +101,9 @@ jobs:
 
       - name: Build Next.js app
         run: bun run web:build
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Browser tests against the production build
+        run: bun run test:e2e

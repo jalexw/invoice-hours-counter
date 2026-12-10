@@ -148,6 +148,17 @@ export default function summarizeHours({
       continue;
     }
 
+    if (
+      typeof event.rrule === "string" ||
+      (Array.isArray(event.rdate) && event.rdate.length > 0)
+    ) {
+      // Recurrence rules are not expanded, so only the first occurrence is
+      // billed. Say so rather than silently under-counting.
+      log(
+        `⚠️ Event '${event.uid}' (${event.summary ?? ""}) is recurring; only its first occurrence is counted!`,
+      );
+    }
+
     const billableHours: number = calculateBillableHours(event, log);
 
     let description: string = event.summary ?? "";

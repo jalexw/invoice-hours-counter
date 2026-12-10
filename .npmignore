@@ -27,3 +27,8 @@ test-outputs/
 .env.example
 
 tmp/
+
+e2e/
+playwright.config.ts
+test-results/
+playwright-report/
